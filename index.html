@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETA COUTURE | Fashion Stylist & Hair Design</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #8a5a44;
+            --secondary-color: #d4af8e;
+            --accent-color: #c08b65;
+            --dark-color: #3a2e26;
+            --light-color: #f5f0eb;
+            --text-color: #333;
+            --white: #fff;
+            --transition: all 0.3s ease;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--dark-color);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(58, 46, 38, 0.7), rgba(58, 46, 38, 0.7)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btns .btn {
+            margin: 5px;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            transition: var(--transition);
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .skills {
+            margin-top: 30px;
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+            transition: width 1.5s ease;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: var(--light-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .service-content p {
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .portfolio-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(138, 90, 68, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay p {
+            color: var(--light-color);
+            margin-bottom: 20px;
+            transform: translateY(20px);
+            transition: var(--transition);
+            transition-delay: 0.1s;
+        }
+
+        .portfolio-overlay a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transform: translateY(20px);
+            transition: var(--transition);
+            transition-delay: 0.2s;
+        }
+
+        .portfolio-item:hover .portfolio-overlay h3,
+        .portfolio-item:hover .portfolio-overlay p,
+        .portfolio-item:hover .portfolio-overlay a {
+            transform: translateY(0);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background-color: var(--light-color);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-slide {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            display: none;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .client-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 5px solid var(--secondary-color);
+        }
+
+        .client-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .client-rating {
+            color: #ffc107;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .client-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .client-info h3 {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .client-info p {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background-color: var(--primary-color);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 30px;
+            color: var(--text-color);
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        .contact-text h4 {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .contact-text p, .contact-text a {
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .contact-text a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--light-color);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(138, 90, 68, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Store Section */
+        .store {
+            padding: 80px 0;
+            background-color: var(--light-color);
+        }
+
+        .store-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .store-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .store-info h3 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+
+        .store-info p {
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .store-gallery {
+            flex: 1;
+            min-width: 300px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .store-img {
+            height: 200px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .store-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .store-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .store-img.main {
+            grid-column: span 2;
+            height: 250px;
+        }
+
+        /* Map Section */
+        .map-container {
+            height: 400px;
+            margin-bottom: 50px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-col p {
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: var(--border-radius);
+            position: relative;
+            padding: 30px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 400px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+        }
+
+        .modal-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .modal-text p {
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .modal-text .btn {
+            margin-top: 20px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .contact-container {
+                flex-direction: column;
+            }
+
+            .store-container {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .modal-img {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .portfolio-filter {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .store-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .store-img.main {
+                grid-column: span 1;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="NETA COUTURE Logo">
+                NETA COUTURE
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#store">Our Store</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content animate">
+            <h1 class="animate delay-1">Elevating Fashion & Beauty</h1>
+            <p class="animate delay-2">NETA COUTURE brings together high-end fashion design and exquisite hair styling to create your perfect look.</p>
+            <div class="hero-btns animate delay-3">
+                <a href="#portfolio" class="btn">View Portfolio</a>
+                <a href="#contact" class="btn btn-outline">Book Appointment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About NETA</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="images/netaj.jpg" alt="NETA - Fashion Stylist">
+                </div>
+                <div class="about-text">
+                    <h3>Professional Fashion Stylist & Hair Designer</h3>
+                    <p>With over 10 years of experience in the fashion industry, NETA has established herself as a leading stylist and designer, creating breathtaking looks for clients worldwide.</p>
+                    <p>Her journey began at the prestigious Paris Fashion Institute, where she honed her skills in haute couture and avant-garde design. NETA's unique approach combines traditional techniques with modern innovation.</p>
+                    <p>At NETA COUTURE, we believe that fashion and beauty should be accessible to everyone, and we're dedicated to helping our clients express their individuality through personalized styling.</p>
+                    
+                    <div class="skills">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Fashion Design</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Pattern Making</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Hair Styling</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Client Satisfaction</span>
+                                <span>98%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 98%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <!-- Custom Fashion Design Services -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/cool1.jpg" alt="Custom Fashion Design">
+                    </div>
+                    <div class="service-content">
+                        <h3>Custom Fashion Design</h3>
+                        <p>Bespoke clothing tailored to your exact measurements and style preferences, using only the finest fabrics and materials.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/cool3.jpg" alt="Evening Wear">
+                    </div>
+                    <div class="service-content">
+                        <h3>Evening Wear</h3>
+                        <p>Gorgeous gowns and cocktail dresses for special occasions, designed to make you shine at any event.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/cool4.jpg" alt="African Print Designs">
+                    </div>
+                    <div class="service-content">
+                        <h3>African Print Designs</h3>
+                        <p>Vibrant and elegant clothing made with authentic African fabrics, celebrating cultural heritage with modern style.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Bridal Couture Services -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/cool5.jpg" alt="Bridal Couture">
+                    </div>
+                    <div class="service-content">
+                        <h3>Bridal Couture</h3>
+                        <p>Exquisite wedding dresses and bridal party attire designed to make your special day truly unforgettable.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/cool6.jpg" alt="Traditional Wedding Attire">
+                    </div>
+                    <div class="service-content">
+                        <h3>Traditional Wedding Attire</h3>
+                        <p>Beautiful traditional wedding outfits that honor cultural heritage while incorporating modern design elements.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/cool7.jpg" alt="Bridal Accessories">
+                    </div>
+                    <div class="service-content">
+                        <h3>Bridal Accessories</h3>
+                        <p>Custom veils, headpieces, and jewelry to complete your bridal look with perfect finishing touches.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Hair Design Services -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/cool10.jpg" alt="Hair Design">
+                    </div>
+                    <div class="service-content">
+                        <h3>Hair Design</h3>
+                        <p>From elegant updos to modern cuts, our hair styling services complement your fashion for a complete look.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/jourmedi.jpg" alt="Bridal Hairstyling">
+                    </div>
+                    <div class="service-content">
+                        <h3>Bridal Hairstyling</h3>
+                        <p>Specialized wedding day hairstyles that last all day and photograph beautifully from every angle.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/cool11.jpg" alt="Protective Styles">
+                    </div>
+                    <div class="service-content">
+                        <h3>Protective Styles</h3>
+                        <p>Braids, twists, and other protective styles that promote hair health while looking fabulous.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Personal Styling Services -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/ward.jpg" alt="Personal Styling">
+                    </div>
+                    <div class="service-content">
+                        <h3>Personal Styling</h3>
+                        <p>Complete wardrobe consultations and personal shopping services to refine your signature style.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/coloran.jpg" alt="Color Analysis">
+                    </div>
+                    <div class="service-content">
+                        <h3>Color Analysis</h3>
+                        <p>Discover which colors flatter your skin tone best and learn how to incorporate them into your wardrobe.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/closet.jpg" alt="Closet Edit">
+                    </div>
+                    <div class="service-content">
+                        <h3>Closet Edit</h3>
+                        <p>Transform your existing wardrobe by learning how to maximize what you already own with new combinations.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Fashion Workshop Services -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/short.jpg" alt="Fashion Workshops">
+                    </div>
+                    <div class="service-content">
+                        <h3>Fashion Workshops</h3>
+                        <p>Learn the art of fashion design, pattern making, and styling from NETA herself in our exclusive workshops.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/fashionsh.jpg" alt="Sewing Classes">
+                    </div>
+                    <div class="service-content">
+                        <h3>Sewing Classes</h3>
+                        <p>From beginner to advanced, learn sewing techniques that will allow you to create your own garments.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/illu1.jpg" alt="Fashion Illustration">
+                    </div>
+                    <div class="service-content">
+                        <h3>Fashion Illustration</h3>
+                        <p>Learn how to sketch your design ideas and bring your fashion visions to life on paper.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Corporate Branding Services -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/buss.jpg" alt="Corporate Branding">
+                    </div>
+                    <div class="service-content">
+                        <h3>Corporate Branding</h3>
+                        <p>Uniform design and branding consultation to create a cohesive professional image for your business.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/unifor2.jpg" alt="Team Uniforms">
+                    </div>
+                    <div class="service-content">
+                        <h3>Team Uniforms</h3>
+                        <p>Custom uniforms that reflect your company's brand while ensuring comfort and functionality for your staff.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="images/unifor1.jpg" alt="Brand Image Consulting">
+                    </div>
+                    <div class="service-content">
+                        <h3>Brand Image Consulting</h3>
+                        <p>Develop a cohesive visual identity through clothing and styling that aligns with your corporate values.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Portfolio</h2>
+            </div>
+            <div class="portfolio-filter">
+                <button class="filter-btn active" data-filter="all">All Works</button>
+                <button class="filter-btn" data-filter="fashion">Fashion Design</button>
+                <button class="filter-btn" data-filter="bridal">Bridal Couture</button>
+                <button class="filter-btn" data-filter="hair">Hair Design</button>
+                <button class="filter-btn" data-filter="styling">Personal Styling</button>
+                <button class="filter-btn" data-filter="pagne">Pagne Designs</button>
+            </div>
+            <div class="portfolio-grid">
+                <!-- Fashion Design Portfolio Items -->
+                <div class="portfolio-item" data-category="fashion">
+                    <div class="portfolio-img">
+                        <img src="images/super.jpg" alt="Evening Gown">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Evening Gown</h3>
+                        <p>Custom silk gown with hand-beaded details</p>
+                        <a href="#" class="view-project" data-id="1"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="fashion">
+                    <div class="portfolio-img">
+                        <img src="images/summeer.jpg" alt="Summer Collection">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Summer Collection</h3>
+                        <p>Lightweight linen separates</p>
+                        <a href="#" class="view-project" data-id="5"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="fashion">
+                    <div class="portfolio-img">
+                        <img src="images/tradi.jpg" alt="African Print Dress">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>African Print Dress</h3>
+                        <p>Modern design with traditional fabrics</p>
+                        <a href="#" class="view-project" data-id="9"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Bridal Couture Portfolio Items -->
+                <div class="portfolio-item" data-category="bridal">
+                    <div class="portfolio-img">
+                        <img src="images/wedding01.jpg" alt="Wedding Dress">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Wedding Dress</h3>
+                        <p>Lace appliqué with cathedral train</p>
+                        <a href="#" class="view-project" data-id="2"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="bridal">
+                    <div class="portfolio-img">
+                        <img src="images/brides.jpg" alt="Bridal Party">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Bridal Party</h3>
+                        <p>Coordinated bridesmaid dresses</p>
+                        <a href="#" class="view-project" data-id="6"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="bridal">
+                    <div class="portfolio-img">
+                        <img src="images/tradiwed.jpg" alt="Traditional Wedding">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Traditional Wedding</h3>
+                        <p>Cultural heritage with modern elegance</p>
+                        <a href="#" class="view-project" data-id="10"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Hair Design Portfolio Items -->
+                <div class="portfolio-item" data-category="hair">
+                    <div class="portfolio-img">
+                        <img src="images/updo.jpg" alt="Bridal Updo">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Bridal Updo</h3>
+                        <p>Elegant updo with floral accents</p>
+                        <a href="#" class="view-project" data-id="3"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="hair">
+                    <div class="portfolio-img">
+                        <img src="images/braided.jpg" alt="Red Carpet Hair">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Red Carpet Hair</h3>
+                        <p>Glamorous waves for special events</p>
+                        <a href="#" class="view-project" data-id="7"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="hair">
+                    <div class="portfolio-img">
+                        <img src="images/okeyl.jpg" alt="Braided Style">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Braided Style</h3>
+                        <p>Intricate braiding with beads</p>
+                        <a href="#" class="view-project" data-id="11"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Personal Styling Portfolio Items -->
+                <div class="portfolio-item" data-category="styling">
+                    <div class="portfolio-img">
+                        <img src="images/prof.jpg" alt="Corporate Styling">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Corporate Styling</h3>
+                        <p>Professional wardrobe consultation</p>
+                        <a href="#" class="view-project" data-id="4"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="styling">
+                    <div class="portfolio-img">
+                        <img src="images/perso.jpg" alt="Personal Shopping">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Personal Shopping</h3>
+                        <p>Curated selection for client's wardrobe</p>
+                        <a href="#" class="view-project" data-id="8"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="styling">
+                    <div class="portfolio-img">
+                        <img src="images/coula.jpg" alt="Color Consultation">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Color Consultation</h3>
+                        <p>Finding your perfect color palette</p>
+                        <a href="#" class="view-project" data-id="12"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Pagne Designs Portfolio Items -->
+                <div class="portfolio-item" data-category="pagne">
+                    <div class="portfolio-img">
+                        <img src="images/pagnedress.jpg" alt="Pagne Dress">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Pagne Dress</h3>
+                        <p>Elegant evening dress with Congolese pagne</p>
+                        <a href="#" class="view-project" data-id="13"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="pagne">
+                    <div class="portfolio-img">
+                        <img src="images/suitpan.jpg" alt="Pagne Suit">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Pagne Suit</h3>
+                        <p>Modern suit with traditional fabric</p>
+                        <a href="#" class="view-project" data-id="14"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="pagne">
+                    <div class="portfolio-img">
+                        <img src="images/accesspan.jpg" alt="Pagne Accessories">
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>Pagne Accessories</h3>
+                        <p>Handbags and accessories from pagne fabric</p>
+                        <a href="#" class="view-project" data-id="15"><i class="fas fa-search-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Section -->
+    <section class="store" id="store">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Store</h2>
+            </div>
+            <div class="store-container">
+                <div class="store-info">
+                    <h3>Visit Our Boutique</h3>
+                    <p>Our flagship store in Paris offers a luxurious shopping experience where you can browse our latest collections, meet with our stylists, and enjoy personalized service in an elegant setting.</p>
+                    <p>The NETA COUTURE boutique features exclusive designs not available online, along with a selection of fine fabrics and accessories to complete your look.</p>
+                    <p>Our knowledgeable staff is always available to help you find the perfect pieces or schedule a private consultation with NETA herself.</p>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Opening Hours</h4>
+                            <p>Monday - Friday: 9:30am - 7:00pm</p>
+                            <p>Saturday: 10:00am - 6:00pm</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="store-gallery">
+                    <div class="store-img main">
+                        <img src="images/store1.jpg" alt="NETA COUTURE Store Front">
+                    </div>
+                    <div class="store-img">
+                        <img src="images/store3.jpg" alt="Store Interior">
+                    </div>
+                    <div class="store-img">
+                        <img src="images/sage.jpg" alt="Fabric Selection">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Section -->
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.99144060821!2d2.292292615674389!3d48.85837360866186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sEiffel%20Tower!5e0!3m2!1sen!2sfr!4v1623251234567!5m2!1sen!2sfr" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client Testimonials</h2>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-slide active">
+                    <div class="client-img">
+                        <img src="images/bellyane.jpg" alt="Client 1">
+                    </div>
+                    <div class="client-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="client-text">"NETA designed my wedding dress and it was beyond anything I could have imagined. Her attention to detail and understanding of my vision was incredible. I felt like a princess on my special day!"</p>
+                    <div class="client-info">
+                        <h3>Bellyane Malumba</h3>
+                        <p>Bride</p>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="client-img">
+                        <img src="images/grace.jpg" alt="Client 2">
+                    </div>
+                    <div class="client-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="client-text">"The hair styling service transformed my look completely. NETA has an amazing eye for what works with your face shape and personal style. I get compliments everywhere I go now!"</p>
+                    <div class="client-info">
+                        <h3>Grace Kayi</h3>
+                        <p>Model</p>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="client-img">
+                        <img src="images/samuel001.jpg" alt="Client 3">
+                    </div>
+                    <div class="client-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="client-text">"NETA COUTURE designed the uniforms for our luxury hotel staff. The designs perfectly captured our brand identity while being practical for daily wear. Our guests frequently compliment the elegant look."</p>
+                    <div class="client-info">
+                        <h3>Samuel Kabeya</h3>
+                        <p>Hotel Manager</p>
+                    </div>
+                </div>
+                <div class="slider-nav">
+                    <div class="slider-dot active" data-slide="0"></div>
+                    <div class="slider-dot" data-slide="1"></div>
+                    <div class="slider-dot" data-slide="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>Ready to start your fashion journey with NETA COUTURE? Reach out to schedule a consultation or ask any questions.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Location</h4>
+                                <p>123 Fashion Avenue, Paris, France</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <a href="mailto:elsamuelkabeya@gmail.com">info@netacouture.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Phone</h4>
+                                <a href="tel:+33123456789">+254 105 152 874 </a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Working Hours</h4>
+                                <p>Monday - Friday: 9am - 6pm</p>
+                                <p>Saturday: 10am - 4pm</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>NETA COUTURE</h3>
+                    <p>Elevating fashion and beauty through exquisite design and personalized service.</p>
+                    <p>Creating looks that inspire confidence and express individuality.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#store">Our Store</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Fashion Design</a></li>
+                        <li><a href="#">Bridal Couture</a></li>
+                        <li><a href="#">Hair Styling</a></li>
+                        <li><a href="#">Personal Styling</a></li>
+                        <li><a href="#">Workshops</a></li>
+                        <li><a href="#">Corporate Branding</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest collections and styling tips.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email" class="form-control" required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NETA COUTURE. All Rights Reserved Kabeya Tech Group.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Portfolio Modal -->
+    <div class="modal" id="portfolioModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-img">
+                <img src="" alt="Portfolio Item">
+            </div>
+            <div class="modal-text">
+                <h3>Project Title</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris. Vivamus hendrerit arcu sed erat molestie vehicula. Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor.</p>
+                <p>Ut in nulla enim. Phasellus molestie magna non est bibendum non venenatis nisl tempor. Suspendisse dictum feugiat nisl ut dapibus.</p>
+                <a href="#" class="btn">View Project</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Sticky Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Back to Top Button
+        const backToTop = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Portfolio Filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Testimonial Slider
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            testimonialSlides.forEach(slide => slide.classList.remove('active'));
+            sliderDots.forEach(dot => dot.classList.remove('active'));
+            
+            testimonialSlides[index].classList.add('active');
+            sliderDots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        sliderDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+
+        // Auto slide change
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % testimonialSlides.length;
+            showSlide(currentSlide);
+        }, 5000);
+
+        // Portfolio Modal
+        const modal = document.getElementById('portfolioModal');
+        const modalImg = modal.querySelector('.modal-img img');
+        const modalTitle = modal.querySelector('.modal-text h3');
+        const modalText = modal.querySelector('.modal-text p');
+        const modalBtn = modal.querySelector('.modal-text .btn');
+        const viewProjectBtns = document.querySelectorAll('.view-project');
+        const closeModal = modal.querySelector('.modal-close');
+
+        // Project data
+        const projects = [
+            {
+                id: 1,
+                title: "Evening Gown",
+                image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e4?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "This custom silk gown features intricate hand-beaded details and a flowing silhouette that moves beautifully. Designed for a gala event, the dress took over 100 hours to complete, with each bead carefully placed by hand. The client wanted something that would make her stand out while still being elegant and sophisticated.",
+                link: "#"
+            },
+            {
+                id: 2,
+                title: "Wedding Dress",
+                image: "https://images.unsplash.com/photo-1529632316988-4f5a3b5efd07?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "The lace appliqué on this wedding dress was custom designed to incorporate elements meaningful to the bride. The cathedral train adds drama while remaining practical with a bustle option for the reception. The dress features a corset back for the perfect fit and French tulle for a soft, romantic look.",
+                link: "#"
+            },
+            {
+                id: 3,
+                title: "Bridal Updo",
+                image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "This elegant updo was created for a beach wedding, designed to withstand ocean breezes while looking effortlessly beautiful. The floral accents were chosen to match the bride's bouquet, with fresh flowers woven into the style just before the ceremony. The look was completed with soft face-framing pieces for a romantic touch.",
+                link: "#"
+            },
+            {
+                id: 4,
+                title: "Corporate Styling",
+                image: "https://images.unsplash.com/photo-1520367445093-50dc08a59d9d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "For this corporate client, we developed a capsule wardrobe that could mix and match for maximum versatility while maintaining a professional image. The consultation included color analysis, body shape evaluation, and personal style assessment to create looks that would work for both the office and client meetings.",
+                link: "#"
+            },
+            {
+                id: 5,
+                title: "Summer Collection",
+                image: "https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "This lightweight linen collection was designed for effortless summer style. The pieces feature relaxed silhouettes with thoughtful details like hidden pockets and adjustable ties. The natural fibers keep you cool while the neutral palette allows for easy mixing and matching. Perfect for vacations or everyday summer wear.",
+                link: "#"
+            },
+            {
+                id: 6,
+                title: "Bridal Party",
+                image: "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "Coordinating bridesmaid dresses that complement without matching exactly. Each dress was customized to flatter the individual bridesmaid while maintaining a cohesive look. The color was chosen to work with the wedding palette and the fabric selected for comfort throughout a long celebration.",
+                link: "#"
+            },
+            {
+                id: 7,
+                title: "Red Carpet Hair",
+                image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "These glamorous waves were created for a movie premiere, designed to photograph beautifully from all angles. The style used heat protectants and premium styling products to ensure it would last through hours of events and photos. The deep side part adds drama while the loose waves keep it modern and fresh.",
+                link: "#"
+            },
+            {
+                id: 8,
+                title: "Personal Shopping",
+                image: "https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "A full-day personal shopping experience resulted in this curated selection of pieces that work with the client's existing wardrobe. We focused on investment pieces that would last multiple seasons while incorporating a few trendy items to keep the look current. The client received a complete lookbook showing how to combine all the new pieces.",
+                link: "#"
+            },
+            {
+                id: 9,
+                title: "African Print Dress",
+                image: "https://images.unsplash.com/photo-1479064555552-3ef4979f8908?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "This modern dress design uses authentic African wax print fabric in a contemporary silhouette. The pattern placement was carefully considered to highlight the vibrant colors and motifs. The design celebrates cultural heritage while offering a fresh, fashionable look suitable for various occasions.",
+                link: "#"
+            },
+            {
+                id: 10,
+                title: "Traditional Wedding Attire",
+                image: "https://images.unsplash.com/photo-1511823781564-00a9f7f8ef1e?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "This traditional wedding outfit honors cultural heritage while incorporating modern design elements for comfort and style. The intricate embroidery tells a story meaningful to the bride's family, and the fabric was specially dyed for this occasion. The design allows for ease of movement during traditional ceremonies.",
+                link: "#"
+            },
+            {
+                id: 11,
+                title: "Braided Style",
+                image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "These intricate braids incorporate beads and accessories that reflect the client's personality. The style was designed to be protective while making a bold fashion statement. The braiding pattern was customized to complement the client's face shape and hair texture.",
+                link: "#"
+            },
+            {
+                id: 12,
+                title: "Color Consultation",
+                image: "https://images.unsplash.com/photo-1520367445093-50dc08a59d9d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "Through careful analysis of skin tone, eye color, and personal preferences, we identified the perfect color palette for this client. The consultation included recommendations for clothing, accessories, and even makeup colors that would enhance the client's natural beauty and complement their existing wardrobe.",
+                link: "#"
+            },
+            {
+                id: 13,
+                title: "Pagne Dress",
+                image: "https://images.unsplash.com/photo-1554412933-514a83d2f3c8?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "This elegant evening dress showcases the beauty of Congolese pagne fabric in a modern design. The fabric's vibrant pattern is the focal point, with a silhouette that flatters the figure. The dress features traditional fabric used in contemporary ways, creating a unique fusion of heritage and haute couture.",
+                link: "#"
+            },
+            {
+                id: 14,
+                title: "Pagne Suit",
+                image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "This modern suit made with traditional pagne fabric demonstrates how cultural textiles can be adapted for professional wear. The tailored fit and contemporary cut make it suitable for business settings, while the fabric maintains a connection to heritage. The client requested a design that would stand out at international conferences.",
+                link: "#"
+            },
+            {
+                id: 15,
+                title: "Pagne Accessories",
+                image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80",
+                description: "These handcrafted accessories showcase the versatility of pagne fabric. The collection includes handbags, headwraps, and jewelry that can add a touch of cultural flair to any outfit. Each piece is lined with quality materials and finished with attention to detail for durability and style.",
+                link: "#"
+            }
+        ];
+
+        viewProjectBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const projectId = parseInt(btn.getAttribute('data-id'));
+                const project = projects.find(p => p.id === projectId);
+                
+                if (project) {
+                    modalImg.src = project.image;
+                    modalImg.alt = project.title;
+                    modalTitle.textContent = project.title;
+                    modalText.textContent = project.description;
+                    modalBtn.href = project.link;
+                    
+                    modal.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside content
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Here you would typically send the data to a server
+            console.log({ name, email, subject, message });
+            
+            // Show success message
+            alert('Thank you for your message! We will get back to you soon.');
+            
+            // Reset form
+            contactForm.reset();
+        });
+
+        // Newsletter Form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = newsletterForm.querySelector('input[type="email"]').value;
+            
+            // Here you would typically send the email to your mailing list service
+            console.log('Subscribed email:', email);
+            
+            // Show success message
+            alert('Thank you for subscribing to our newsletter!');
+            
+            // Reset form
+            newsletterForm.reset();
+        });
+
+        // Animation on Scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
